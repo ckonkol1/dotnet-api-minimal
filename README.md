@@ -56,11 +56,11 @@ The table below lists the available Web API endpoints. Complete endpoint documen
 
 | Method | Endpoint | Description |
 |--------|----------------|----------------|
-| GET    | `/plant` | Get all plants |
+| GET    | `/plant`       | Get all plants |
 | GET    | `/plant/{id}`  | Get plant      |
 | PUT    | `/plant`       | Create plant   |
 | PATCH  | `/plant/{id}`  | Update plant   |
-| DELETE | `/plant/{id}`  | Delete user    |
+| DELETE | `/plant/{id}`  | Delete plant   |
 
 ## Plant Table
 

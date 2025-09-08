@@ -27,7 +27,7 @@ namespace PlantTracker.WebApi.Models
         public int? Age { get; set; }
 
         /// <summary>
-        /// Gets or sets the duration of the event.
+        /// Gets or sets the duration of the plant.
         /// </summary>
         public Duration? Duration { get; set; }
 
