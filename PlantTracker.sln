@@ -1,0 +1,32 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{4986BE08-9F77-4E1F-9495-34EFA57FEE71}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlantTracker.WebApi", "src\PlantTracker.WebApi\PlantTracker.WebApi.csproj", "{50B57C14-318E-EC51-E0F4-FF82E95CA34D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{50B57C14-318E-EC51-E0F4-FF82E95CA34D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{50B57C14-318E-EC51-E0F4-FF82E95CA34D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{50B57C14-318E-EC51-E0F4-FF82E95CA34D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{50B57C14-318E-EC51-E0F4-FF82E95CA34D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{50B57C14-318E-EC51-E0F4-FF82E95CA34D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {36C901F4-5CF5-4B1B-B0BE-23367D50C988}
+	EndGlobalSection
+EndGlobal

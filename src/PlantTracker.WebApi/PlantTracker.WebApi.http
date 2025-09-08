@@ -1,0 +1,45 @@
+@baseUrl = https://localhost:7035
+@apiVersion = 1
+
+### Get All Plants
+GET {{baseUrl}}/v{{apiVersion}}/Plant
+Accept: application/json
+
+###
+
+### Get Plant By Id
+@plantId = 479208bd-8003-44f1-a34e-f873126023ba
+GET {{baseUrl}}/v{{apiVersion}}/Plant/{{plantId}}
+Accept: application/json
+
+###
+
+### Create Plant
+POST {{baseUrl}}/v{{apiVersion}}/Plant
+Content-Type: application/json
+{
+  "commonName": "Fiddle Leaf Fig",
+  "scientificName": "Ficus carica",
+  "duration": "Perennial",
+  "age": 1,
+  "url": "https://plants.usda.gov/plant-profile/FICA"
+}
+
+###
+
+### Update Plant By Id
+@updatePlantId = b8333434-ee67-4912-b367-0780eb642527
+Patch {{baseUrl}}/v{{apiVersion}}/Plant/{{updatePlantId}}
+Content-Type: application/json
+{
+
+
+}
+
+###
+
+### Delete Plant By Id
+@deletePlantId = b8333434-ee67-4912-b367-0780eb642527
+DELETE {{baseUrl}}/v{{apiVersion}}/Plant/{{deletePlantId}}
+
+###
