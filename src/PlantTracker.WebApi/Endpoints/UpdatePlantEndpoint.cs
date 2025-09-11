@@ -1,11 +1,11 @@
 ﻿using FastEndpoints;
 using PlantTracker.WebApi.Constants;
+using PlantTracker.WebApi.Interfaces;
 using PlantTracker.WebApi.Models;
-using PlantTracker.WebApi.Repository;
 
 namespace PlantTracker.WebApi.Endpoints
 {
-    public class UpdatePlantEndpoint(PlantRepository plantRepository) : Endpoint<UpdatePlantRequest, PlantResponse>
+    public class UpdatePlantEndpoint(IPlantRepository plantRepository) : Endpoint<UpdatePlantRequest, PlantResponse>
     {
         public override void Configure()
         {
@@ -83,12 +83,12 @@ namespace PlantTracker.WebApi.Endpoints
                 plant.Url = updatePlant.Url;
             }
 
-            if (updatePlant.Age != int.MinValue && updatePlant.Age != null)
+            if (updatePlant.Age is >= 0)
             {
                 plant.Age = (int)updatePlant.Age;
             }
 
-            plant.ModifiedDateUtc = DateTime.UtcNow;
+            plant.ModifiedDateUtc = DateTimeOffset.UtcNow;
 
             await plantRepository.UpdateAsync(plant, ct);
             await Send.OkAsync(new PlantResponse { Plants = [plant] }, ct);

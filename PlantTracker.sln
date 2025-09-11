@@ -9,6 +9,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{4986BE08-9
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlantTracker.WebApi", "src\PlantTracker.WebApi\PlantTracker.WebApi.csproj", "{50B57C14-318E-EC51-E0F4-FF82E95CA34D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlantTracker.WebApi.UnitTests", "test\PlantTracker.WebApi.UnitTests\PlantTracker.WebApi.UnitTests.csproj", "{1E2CDB41-6B79-52CD-0268-8BB3FB36DA64}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -19,12 +21,17 @@ Global
 		{50B57C14-318E-EC51-E0F4-FF82E95CA34D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{50B57C14-318E-EC51-E0F4-FF82E95CA34D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{50B57C14-318E-EC51-E0F4-FF82E95CA34D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E2CDB41-6B79-52CD-0268-8BB3FB36DA64}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E2CDB41-6B79-52CD-0268-8BB3FB36DA64}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E2CDB41-6B79-52CD-0268-8BB3FB36DA64}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E2CDB41-6B79-52CD-0268-8BB3FB36DA64}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{50B57C14-318E-EC51-E0F4-FF82E95CA34D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{1E2CDB41-6B79-52CD-0268-8BB3FB36DA64} = {4986BE08-9F77-4E1F-9495-34EFA57FEE71}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {36C901F4-5CF5-4B1B-B0BE-23367D50C988}

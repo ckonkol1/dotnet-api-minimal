@@ -1,45 +1,54 @@
-﻿using Moq;
+﻿using FastEndpoints;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
+using Moq;
 using PlantTracker.WebApi.Constants;
 using PlantTracker.WebApi.Endpoints;
 using PlantTracker.WebApi.Interfaces;
 using PlantTracker.WebApi.Mappings;
 using PlantTracker.WebApi.Models;
 
-namespace PlantTracker.WebApi.UnitTests;
+namespace PlantTracker.WebApi.UnitTests.Endpoints;
 
 public class CreatePlantEndpointUnitTests
 {
     private readonly Mock<IPlantRepository> _mockRepository;
-    private readonly CreatePlantEndpoint _sut;
+    private readonly CreatePlantEndpoint _createPlantEndpoint;
     private readonly PlantMapper _mapper;
 
     public CreatePlantEndpointUnitTests()
     {
         _mockRepository = new Mock<IPlantRepository>();
         _mapper = new PlantMapper();
-        _sut = new CreatePlantEndpoint(_mockRepository.Object)
+
+        _createPlantEndpoint = Factory.Create<CreatePlantEndpoint>(ctx =>
         {
-            Map = _mapper
-        };
+            ctx.AddTestServices(s =>
+            {
+                s.AddTransient(_ => _mockRepository.Object);
+                s.AddTransient(_ => new Mock<LinkGenerator>().Object);
+            });
+        });
     }
 
     [Fact]
     public void Configure_ShouldSetupEndpointCorrectly()
     {
         // Act
-        _sut.Configure();
+        _createPlantEndpoint.Configure();
 
         // Assert
-        var definition = _sut.Definition;
+        var definition = _createPlantEndpoint.Definition;
         Assert.Contains("/plant", definition.Routes);
         Assert.Contains("POST", definition.Verbs);
-        Assert.Equal("1", definition.Version.ToString());
+        Assert.Equal("1", definition.Version.Current.ToString());
     }
 
     [Fact]
     public async Task HandleAsync_ValidRequest_ShouldCreatePlantAndReturnResponse()
     {
         // Arrange
+        _createPlantEndpoint.Configure();
         var request = new CreatePlantRequest
         {
             CommonName = "Fiddle Leaf Fig",
@@ -56,7 +65,7 @@ public class CreatePlantEndpointUnitTests
             .ReturnsAsync((Plant plant, CancellationToken _) => plant);
 
         // Act
-        await _sut.HandleAsync(request, CancellationToken.None);
+        await _createPlantEndpoint.HandleAsync(request, CancellationToken.None);
 
         // Assert
         _mockRepository.Verify(
@@ -117,7 +126,7 @@ public class CreatePlantEndpointUnitTests
             .ThrowsAsync(expectedException);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<Exception>(() => _sut.HandleAsync(request, CancellationToken.None));
+        var exception = await Assert.ThrowsAsync<Exception>(() => _createPlantEndpoint.HandleAsync(request, CancellationToken.None));
         Assert.Same(expectedException, exception);
     }
 
