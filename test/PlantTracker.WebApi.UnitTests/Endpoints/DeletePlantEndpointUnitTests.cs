@@ -51,7 +51,7 @@ public class DeletePlantEndpointUnitTests
             .Returns(Task.CompletedTask);
 
         // Act
-        await _deletePlantEndpoint.HandleAsync(It.IsAny<CancellationToken>());
+        await _deletePlantEndpoint.HandleAsync(CancellationToken.None);
 
         // Assert
         _mockRepository.Verify(
@@ -118,7 +118,7 @@ public class DeletePlantEndpointUnitTests
             .ThrowsAsync(expectedException);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<InvalidOperationException>(async () => { await _deletePlantEndpoint.HandleAsync(CancellationToken.None); });
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => _deletePlantEndpoint.HandleAsync(CancellationToken.None));
 
         Assert.Same(expectedException, exception);
         _mockRepository.Verify(
@@ -140,7 +140,7 @@ public class DeletePlantEndpointUnitTests
             .Returns(Task.CompletedTask);
 
         // Act & Assert
-        await Assert.ThrowsAsync<TaskCanceledException>(async () => { await _deletePlantEndpoint.HandleAsync(cts.Token); });
+        await Assert.ThrowsAsync<TaskCanceledException>(() => _deletePlantEndpoint.HandleAsync(cts.Token));
     }
 
     [Fact]
@@ -176,7 +176,7 @@ public class DeletePlantEndpointUnitTests
             .ThrowsAsync(expectedException);
 
         // Act & Assert
-        var exception = await Assert.ThrowsAsync<ArgumentException>(async () => { await _deletePlantEndpoint.HandleAsync(CancellationToken.None); });
+        var exception = await Assert.ThrowsAsync<ArgumentException>(() => _deletePlantEndpoint.HandleAsync(CancellationToken.None));
 
         Assert.Same(expectedException, exception);
         Assert.Equal("Invalid plant ID (Parameter 'plantId')", exception.Message);
